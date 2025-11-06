@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Molvi AI</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="brand"> <div class="logo" aria-hidden="true"></div> <h1>Molvi AI</h1> </div>
+          <div class="top-actions">
+            <div id="auth-container">
+              <div id="user-profile-display">
+                <span class="name" id="user-name-display"></span>
+                <button class="btn danger" id="btnLogout" data-lang-key="logout">Logout</button>
+              </div>
+              <div id="guest-actions" class="auth-actions">
+                <button class="btn" id="btnLogin" data-lang-key="login">Login</button>
+                <button class="btn primary" id="btnSignup" data-lang-key="signupTitle">Sign Up</button>
+              </div>
+            </div>
+            <button class="btn" id="theme-toggle" title="Toggle Theme">🌙</button>
+            <button class="btn" id="btnSettings" data-lang-key="settings">Settings</button>
+          </div>
+        </div>
+        <nav class="navbar">
+          <button class="btn nav-btn active" data-goto="home" data-lang-key="home">Home</button>
+          <button class="btn nav-btn" data-goto="chat" data-lang-key="navChat">Molvi AI</button>
+          <button class="btn nav-btn" data-goto="prayer" data-lang-key="navPrayer">Prayer & Qibla</button>
+          <button class="btn nav-btn" data-goto="quran" data-lang-key="navQuran">Quran</button>
+          <button class="btn nav-btn" data-goto="hadith" data-lang-key="navHadith">Hadith</button>
+          <button class="btn nav-btn" data-goto="dua" data-lang-key="navDua">Dua Library</button>
+          <button class="btn nav-btn" data-goto="kids" data-lang-key="navKids">Kids Corner</button>
+          <button class="btn nav-btn" data-goto="tools" data-lang-key="navTools">Tools</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+        <section id="home" class="active"> <div class="inner"> <p style="font-size: 1.1rem; color: var(--muted); text-align: center; margin-bottom: 24px;" data-lang-key="welcome">As-salamu alaykum! Welcome to Molvi AI. Select a feature to get started.</p> <div class="grid" style="padding: 0;"> <div class="card"><h3 data-lang-key="cardChatTitle">AI Islamic Chatbot</h3><p data-lang-key="cardChatDesc">Your guide to Islamic queries, powered by AI.</p><div class="go"><button class="btn primary" data-goto="chat" data-lang-key="open">Open</button></div></div> <div class="card"><h3 data-lang-key="cardQuranTitle">Explore the Quran</h3><p data-lang-key="cardQuranDesc">Read, listen to, and search the complete Holy Quran.</p><div class="go"><button class="btn primary" data-goto="quran" data-lang-key="open">Open</button></div></div> <div class="card"><h3 data-lang-key="cardHadithTitle">Hadith Search</h3><p data-lang-key="cardHadithDesc">Lookup by collection and number; explain with AI.</p><div class="go"><button class="btn primary" data-goto="hadith" data-lang-key="open">Open</button></div></div> <div class="card"><h3 data-lang-key="cardDuaTitle">Dua Library</h3><p data-lang-key="cardDuaDesc">A collection of essential Duas for daily life.</p><div class="go"><button class="btn primary" data-goto="dua" data-lang-key="open">Open</button></div></div> <div class="card"><h3 data-lang-key="cardKidsTitle">Kids Corner</h3><p data-lang-key="cardKidsDesc">Engaging videos, stories, and quizzes for children.</p><div class="go"><button class="btn primary" data-goto="kids" data-lang-key="open">Open</button></div></div> <div class="card"><h3 data-lang-key="cardToolsTitle">Islamic Tools</h3><p data-lang-key="cardToolsDesc">Access Tasbih, Zakat, Halal Checker, and more.</p><div class="go"><button class="btn primary" data-goto="tools" data-lang-key="open">Open</button></div></div> </div> </div> </section>
+        <section id="chat"> <div class="inner"> <div class="section-title"><h2 data-lang-key="chatTitle">AI Islamic Chatbot (Molvi AI)</h2><div id="model-chip" class="chip"></div></div> <div class="row"> <div class="field"><label data-lang-key="yourQuestion">Your Question</label><textarea id="chatInput" data-lang-key-placeholder="chatPlaceholder" placeholder="Ask a question…"></textarea><div class="actions"><button class="btn primary" id="askChat" data-lang-key="ask">Ask</button><button class="btn" id="clearChat" data-lang-key="clear">Clear</button></div></div> <div class="field"><label data-lang-key="answer">Answer</label><div id="chatOut" class="output" aria-live="polite"></div></div> </div> </div> </section>
+        <section id="prayer"> <div class="inner"> <div class="section-title"><h2 data-lang-key="prayerTitle">Prayer Times & Qibla</h2><div class="chip">Source: Aladhan</div></div> <div class="row"><div class="field"><label data-lang-key="city">City</label><input id="city" placeholder="Lahore" value="Lahore"/></div><div class="field"><label data-lang-key="country">Country</label><input id="country" placeholder="Pakistan" value="Pakistan"/></div></div> <div class="row" style="margin-top:8px"><div class="field"><label data-lang-key="calcMethod">Calculation Method</label><select id="method"><option value="5" selected>Karachi</option><option value="2">ISNA</option><option value="1">MWL</option></select></div><div class="field"><label data-lang-key="date">Date (DD-MM-YYYY)</label><input id="date" placeholder="17-08-2025"/></div></div> <div class="actions" style="margin-top:8px"><button class="btn primary" id="btnFetchPrayer" data-lang-key="getTimings">Get Timings</button><button class="btn" id="btnGetQibla" data-lang-key="getQibla">Get Qibla</button></div> <div class="row" style="margin-top:10px"> <div class="field"><label data-lang-key="timings">Timings</label><div id="prayerOut" class="output"></div></div> <div class="field"><label data-lang-key="qibla">Qibla</label><div class="card" style="display:flex;flex-direction:column;gap:10px"><div data-lang-key="qiblaAngleLabel">Angle: <span id="qiblaAngle">–</span>°</div><canvas id="compass" width="280" height="280" style="width:100%;max-width:320px;margin:auto;background:var(--soft);border-radius:50%;border:1px solid var(--border-color)"></canvas><div id="qiblaInstructions" class="muted" style="color:var(--muted);font-size:12px;text-align:center" data-lang-key="qiblaInstruct">Get Qibla to activate.</div></div></div> </div> </div> </section>
+        
+        <section id="quran">
+            <div class="inner">
+                <div id="quran-list-view">
+                    <div class="section-title">
+                        <h2 data-lang-key="navQuran">The Holy Quran</h2>
+                        <div class="chip">Source: Al Quran Cloud</div>
+                    </div>
+                    <div class="quran-search-container">
+                        <input type="search" id="quran-search" data-lang-key-placeholder="quranSearchPlaceholder">
+                    </div>
+                    <div id="quran-list-container" class="quran-grid">
+                        <!-- Surah cards will be injected here -->
+                    </div>
+                </div>
+
+                <div id="quran-detail-view" style="display: none;">
+                    <div class="quran-detail-header">
+                        <button class="btn" id="quran-back-btn" data-lang-key="quranBack">&larr; Back to List</button>
+                        <div class="quran-title-container">
+                            <h2 id="quran-detail-title"></h2>
+                            <p id="quran-detail-subtitle"></p>
+                        </div>
+                    </div>
+                    <div class="quran-surah-actions">
+                        <button class="btn primary" id="quran-recite-surah-btn" data-lang-key="quranReciteSurah">🎧 Recite Surah</button>
+                        <button class="btn" id="quran-explain-surah-btn" data-lang-key="quranExplainSurah">💬 Explain Surah</button>
+                    </div>
+                    <div id="quran-surah-explanation" class="output" style="display:none; margin-bottom: 16px;"></div>
+                    <div id="quran-ayah-container">
+                        <!-- Ayah cards will be injected here -->
+                    </div>
+                </div>
+                <div id="quran-loader" class="quran-loader" style="display: none;">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            <audio id="quran-audio-player" style="display:none;"></audio>
+        </section>
+
+        <section id="hadith"> <div class="inner"> <div class="section-title"><h2 data-lang-key="hadithTitle">Hadith Search</h2><div class="chip">Source: gading.dev API</div></div> <div class="row"><div class="field"><label data-lang-key="collection">Collection</label><select id="hadithBook"></select></div><div class="field"><label data-lang-key="hadithNumber">Number (1…)</label><input id="hadithNumber" type="number" value="1" /></div></div> <div class="actions" style="margin-top:8px"><button class="btn primary" id="btnFetchHadith" data-lang-key="fetchHadith">Fetch Hadith</button><button class="btn" id="btnExplainHadith" data-lang-key="explainAI">Explain with AI</button></div> <div class="row" style="margin-top:10px"> <div class="field"><label data-lang-key="hadith">Hadith</label><div id="hadithOut" class="output"></div></div> <div class="field"><label data-lang-key="explanation">Explanation</label><div id="hadithExplain" class="output"></div></div> </div> </div> </section>
+        <section id="dua"> <div class="inner"> <div class="section-title"><h2 data-lang-key="navDua">Dua Library</h2></div> <div id="duaList" style="max-height: 70vh; overflow-y: auto;"></div> </div> </section>
+        <section id="kids"> <div class="inner"> <div class="section-title"><h2 data-lang-key="navKids">Kids Corner</h2></div> <div class="kids-disclaimer"><b data-lang-key="disclaimer">Disclaimer:</b> <span data-lang-key="disclaimerText">This section embeds publicly available videos from the YouTube channels mentioned below. All content belongs to the respective creators.</span></div> <div id="kidsContentArea"></div> <div class="content-partition" style="margin-top: 40px;"><h3 data-lang-key="quizTitle">Islamic Quiz</h3></div> <div class="quiz-card" style="margin-top: 16px;"> <div class="field"><label data-lang-key="age">Age</label><input id="quizAge" type="number" value="10"/></div> <div class="actions" style="margin-top:8px;"><button class="btn primary" id="btnStartQuiz" data-lang-key="startQuiz">Start Quiz</button><button class="btn" id="btnResetQuiz" data-lang-key="reset">Reset</button></div> <div id="quizArea" style="margin-top:10px;"></div> </div> </div> </section>
+        <section id="tools"> <div class="inner"> <div class="section-title"><h2 data-lang-key="navTools">Tools</h2></div> <div class="row"> <div class="card"><h3 data-lang-key="tasbihTitle">Tasbih Counter</h3><div id="tasbih-content"></div></div> <div class="card"><h3 data-lang-key="zakatTitle">Zakat Calculator</h3><div id="zakat-content"></div></div> <div class="card"><h3 data-lang-key="halalTitle">Halal Food Checker</h3><div id="halal-content"></div></div> <div class="card"><h3 data-lang-key="datesTitle">Date Converter</h3><div id="dates-content"></div></div> </div> <div class="section-title" style="margin-top: 24px;"><h2 data-lang-key="fiqhTitle">Fiqh Guide</h2></div> <div id="fiqhGuide"></div> <p style="text-align:center; color: var(--muted); margin-top: 16px;" data-lang-key="fiqhNote">If your query is not here, ask <a href="#" data-goto-link="chat">Molvi AI</a>.</p> </div> </section>
+    </main>
+    <footer data-lang-key="footer">Made with ♥ for learning & worship. • Tip: Use Ctrl+. to open Settings.</footer>
+  </div>
+
+  <div id="original-content" style="display:none;">
+      <div id="tasbih-original"> <div class="tasbih-display" id="tasbihCount">0</div> <div class="tasbih-keys"> <button class="btn primary" id="tasbihTap" data-lang-key="tap">Tap</button> <button class="btn" id="tasbihReset" data-lang-key="reset">Reset</button> <button class="btn" id="tasbihFullscreenBtn" data-lang-key="fullscreen">Fullscreen</button> </div> <div class="row" style="margin-top:12px"><div class="field"><label data-lang-key="saveCountAs">Save current count as</label><input id="tasbihName" data-lang-key-placeholder="tasbihPlaceholder" placeholder="e.g., SubhanAllah" /><div class="actions"><button class="btn" id="tasbihSave" data-lang-key="save">Save</button></div></div><div class="field"><label data-lang-key="savedCounters">Saved Counters</label><div id="tasbihSaved" class="output"></div></div></div> </div>
+      <div id="halal-original"> <div class="field"><label data-lang-key="ingredients">Ingredients</label><textarea id="ingInput" data-lang-key-placeholder="ingPlaceholder" placeholder="Water, Gelatin, E471…"></textarea></div> <div class="actions"><button class="btn primary" id="btnCheckHalal" data-lang-key="check">Check</button></div><div class="output" id="halalOut" style="margin-top:8px"></div> </div>
+      <div id="zakat-original"> <div class="row"><div class="field"><label data-lang-key="goldPrice">Gold price/gram</label><input id="goldPrice" type="number" value="70"/></div><div class="field"><label data-lang-key="goldGrams">Gold (grams)</label><input id="goldGrams" type="number" value="0"/></div></div> <div class="row"><div class="field"><label data-lang-key="silverPrice">Silver price/gram</label><input id="silverPrice" type="number" value="0.8"/></div><div class="field"><label data-lang-key="silverGrams">Silver (grams)</label><input id="silverGrams" type="number" value="0"/></div></div> <div class="row"><div class="field"><label data-lang-key="cashBank">Cash & Bank</label><input id="cash" type="number" value="0"/></div><div class="field"><label data-lang-key="inventory">Inventory</label><input id="inventory" type="number" value="0"/></div></div> <div class="row"><div class="field"><label data-lang-key="debtsDue">Debts due</label><input id="debts" type="number" value="0"/></div><div class="field"><label data-lang-key="nisabBasis">Nisab basis</label><select id="nisabBasis"><option value="gold" data-lang-key="nisabGold">Gold (85g)</option><option value="silver" data-lang-key="nisabSilver">Silver (595g)</option></select></div></div> <div class="actions" style="margin-top:8px"><button class="btn primary" id="btnCalcZakat" data-lang-key="calculate">Calculate</button></div> <div id="zakatOut" class="output" style="margin-top:8px"></div> </div>
+      <div id="dates-original"> <p data-lang-key="datesNote">Fetches Hijri/Gregorian dates for a city when you get prayer times.</p> <div id="datesOut" class="output"></div> </div>
+  </div>
+
+  <div class="modal" id="settingsModal">
+    <div class="panel">
+        <h3 data-lang-key="settingsTitle">Settings</h3>
+        <div class="row">
+            <div class="field">
+                <label for="apiProviderSelect" data-lang-key="aiProvider">AI Provider</label>
+                <select id="apiProviderSelect"></select>
+            </div>
+            <div class="field">
+                <label for="apiModelSelect" data-lang-key="model">Model</label>
+                <select id="apiModelSelect"></select>
+            </div>
+        </div>
+        <div class="field" style="margin-top:10px">
+            <label for="apiKeyInput" data-lang-key="settingsApiKeyLabel">Custom API Key (Optional)</label>
+            <input id="apiKeyInput" placeholder="Overrides the default key"/>
+        </div>
+        <div class="row" style="margin-top:10px">
+            <div class="field">
+                <label for="languageSelect" data-lang-key="settingsLangLabel">Language</label>
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="ur">اردو (Urdu)</option>
+                    <option value="ar">العربية (Arabic)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="accentColorSelect" data-lang-key="settingsAccentLabel">Accent Color</label>
+                <select id="accentColorSelect">
+                    <option value="#006a4e">Default Green</option>
+                    <option value="#0d6efd">Blue</option>
+                    <option value="#6f42c1">Purple</option>
+                    <option value="#d63384">Pink</option>
+                    <option value="#fd7e14">Orange</option>
+                </select>
+            </div>
+        </div>
+        <div class="actions" style="margin-top:10px; justify-content:space-between;">
+            <a href="/admin" target="_blank" class="btn">Admin Panel</a>
+            <div>
+                <button class="btn primary" id="saveSettings" data-lang-key="save">Save</button>
+                <button class="btn" id="closeSettings" data-lang-key="close">Close</button>
+            </div>
+        </div>
+    </div>
+  </div>
+  <div class="modal" id="alertModal"><div class="panel"><p id="alertMessage" style="margin:0 0 10px 0;"></p><div class="actions" style="justify-content:flex-end;"><button class="btn primary" id="closeAlert" data-lang-key="ok">OK</button></div></div></div>
+  <div class="modal" id="videoModal"> <div class="panel"> <h3 id="videoTitle">Video</h3> <div class="video-container"><iframe id="youtubePlayer" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div> <div class="actions" style="margin-top:10px; justify-content:flex-end;"><button class="btn" id="closeVideo" data-lang-key="close">Close</button></div> </div> </div>
+  <div id="tasbih-fullscreen"> <div class="fs-actions"><button class="btn" id="tasbihFsReset" data-lang-key="reset">Reset</button><button class="btn" id="tasbihFsExit" data-lang-key="exit">Exit</button></div> <div class="display" id="tasbihFsDisplay" title="Tap to count">0</div> </div>
+
+  <div class="modal" id="loginModal">
+      <div class="panel">
+          <h3 data-lang-key="loginTitle">Login</h3>
+          <div class="field"><label for="loginEmail" data-lang-key="email">Email</label><input type="email" id="loginEmail" placeholder="you@example.com"></div>
+          <div class="field" style="margin-top:10px"><label for="loginPassword" data-lang-key="password">Password</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+          <div class="actions" style="margin-top:10px; justify-content:flex-end;">
+              <button class="btn" id="closeLogin" data-lang-key="cancel">Cancel</button>
+              <button class="btn primary" id="submitLogin" data-lang-key="login">Login</button>
+          </div>
+          <div class="or-separator" data-lang-key="or">OR</div>
+          <button class="btn btn-google" id="googleLoginBtn">
+            <svg style="width:20px;height:20px" viewBox="0 0 24 24"><path fill="currentColor" d="M21.35,11.1H12.18V13.83H18.69C18.36,17.64 15.19,19.27 12.19,19.27C8.36,19.27 5,16.25 5,12C5,7.9 8.2,5 12,5C14.6,5 16.14,6.35 16.86,7.06L18.94,5.18C17.22,3.63 14.91,2.5 12,2.5C6.42,2.5 2,6.93 2,12C2,17.07 6.42,21.5 12,21.5C17.73,21.5 21.72,17.5 21.72,12.31C21.72,11.77 21.54,11.44 21.35,11.1Z" /></svg>
+            <span data-lang-key="googleSignIn">Sign in with Google</span>
+          </button>
+      </div>
+  </div>
+  <div class="modal" id="signupModal">
+      <div class="panel">
+          <h3 data-lang-key="signupTitle">Sign Up</h3>
+          <div class="field"><label for="signupName" data-lang-key="fullName">Full Name</label><input type="text" id="signupName" placeholder="Your Name"></div>
+          <div class="field" style="margin-top:10px"><label for="signupEmail" data-lang-key="email">Email</label><input type="email" id="signupEmail" placeholder="you@example.com"></div>
+          <div class="field" style="margin-top:10px"><label for="signupPassword" data-lang-key="password">Password</label><input type="password" id="signupPassword" placeholder="Minimum 6 characters"></div>
+          <div class="actions" style="margin-top:10px; justify-content:flex-end;">
+              <button class="btn" id="closeSignup" data-lang-key="cancel">Cancel</button>
+              <button class="btn primary" id="submitSignup" data-lang-key="createAccount">Create Account</button>
+          </div>
+      </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+
+</body>
+</html>

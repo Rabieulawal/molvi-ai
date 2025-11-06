@@ -1,0 +1,78 @@
+/* Admin Panel Specific Styles */
+
+.error-message {
+    color: var(--error);
+    font-size: 0.9rem;
+    margin-top: 8px;
+    min-height: 1.2em;
+}
+
+.content-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.content-item {
+    background-color: var(--bg-soft);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.content-item .info {
+    flex-grow: 1;
+}
+
+.content-item .info h4 {
+    margin: 0 0 4px 0;
+    color: var(--text);
+}
+
+.content-item .info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 50vw;
+}
+
+.content-item .actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#modalForm .field {
+    margin-bottom: 12px;
+}
+
+#modalForm .field label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+#modalForm .field input,
+#modalForm .field textarea,
+#modalForm .field select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-soft);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+#modalForm .field textarea {
+    min-height: 80px;
+    resize: vertical;
+}
